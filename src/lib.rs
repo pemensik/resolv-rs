@@ -89,6 +89,11 @@ impl Resolver {
         }
     }
 
+    /// Get an option
+    pub fn get_option(&mut self, option: ResolverOption) -> bool {
+        (self.context.options & (option as u64)) != 0
+    }
+
     /// Lookup the record.  Applies the search algorithm to the domain name given
     /// (if not fully qualified, it completes it using rules specified in `resolv.conf`
     /// search entries).  In addition, this also searches your hosts file.  Applies

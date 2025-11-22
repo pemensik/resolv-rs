@@ -1,6 +1,7 @@
 use crate::record::MX;
 use crate::record::TLSA;
 use crate::{Class, RecordType, Resolver, Section};
+use crate::ResolverOption;
 
 #[test]
 fn basic_test_query() {
@@ -46,6 +47,8 @@ fn test_tlsa() {
     let flags = response.get_flags();
     assert_eq!(flags.question_response(), true);
     assert_eq!(flags.recursion_desired(), true);
+    let trustad = resolver.get_option(ResolverOption::TrustAD);
+    assert_eq!(trustad, false);
 
     // Verify that the question section has something in it
     assert!(response.get_section_count(Section::Question) > 0);
